@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>APEX SENSI // Free Fire Pro Sensitivity & DPI Database</title>
+    <title>KAVI OP SENSI // Free Fire Pro Sensitivity & DPI Database</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
@@ -97,7 +97,7 @@
                         </svg>
                     </div>
                     <div>
-                        <span class="font-display font-bold text-2xl tracking-wider text-white">APEX<span class="text-emerald-400">SENSI</span></span>
+                        <span class="font-display font-bold text-2xl tracking-wider text-white">KAVI OP <span class="text-emerald-400">SENSI</span></span>
                         <span class="hidden sm:inline-block ml-2 text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-500/30">Starter Settings</span>
                     </div>
                 </div>
@@ -281,7 +281,7 @@
                             <!-- Player IGN -->
                             <div>
                                 <label class="block text-xs font-display font-bold uppercase tracking-wider text-emerald-400 mb-2">Free Fire IGN / UID *</label>
-                                <input type="text" id="form-ign" required placeholder="e.g., APEX_RAISTAR (294810482)" class="w-full bg-obsidian-950 border border-emerald-500/30 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-400">
+                                <input type="text" id="form-ign" required placeholder="e.g., KAVI_PLAYER (294810482)" class="w-full bg-obsidian-950 border border-emerald-500/30 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-400">
                             </div>
 
                         </div>
@@ -381,7 +381,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
                     <div>
-                        <span class="text-emerald-400 font-display font-bold uppercase tracking-widest text-sm">About APEX SENSI</span>
+                        <span class="text-emerald-400 font-display font-bold uppercase tracking-widest text-sm">About KAVI OP SENSI</span>
                         <h2 class="font-display font-bold text-3xl sm:text-5xl text-white uppercase mt-2 mb-6">Starting Points, Not Magic Settings</h2>
                         <p class="text-gray-400 text-base leading-relaxed mb-4">
                             Generic "all 100" or "all 200" sensitivity settings fail because every smartphone digitizer processes swipe velocity differently. A 720Hz touch-sampling gaming phone requires vastly different X/Y drag ratios than a 120Hz entry-level IPS panel.
@@ -414,7 +414,7 @@
     <footer class="bg-obsidian-950 border-t border-emerald-500/15 py-8 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
             <div class="font-display font-bold text-base text-gray-300 tracking-wider">
-                APEX<span class="text-emerald-400">SENSI</span> &copy; 2026
+                KAVI OP <span class="text-emerald-400">SENSI</span> &copy; 2026
             </div>
             <p>Not affiliated with Garena Free Fire. All 100 mobile brand trademarks belong to their respective owners.</p>
         </div>
@@ -434,7 +434,7 @@
                 <line x1="200" y1="115" x2="200" y2="132" stroke="#10B981" stroke-width="2"/>
                 <line x1="163" y1="95" x2="180" y2="95" stroke="#10B981" stroke-width="2"/>
                 <line x1="220" y1="95" x2="237" y2="95" stroke="#10B981" stroke-width="2"/>
-                <text x="200" y="162" font-family="sans-serif" font-size="14" font-weight="bold" fill="#34D399" text-anchor="middle" letter-spacing="2">APEX SENSI</text>
+                <text x="200" y="162" font-family="sans-serif" font-size="14" font-weight="bold" fill="#34D399" text-anchor="middle" letter-spacing="2">KAVI OP SENSI</text>
             </svg>
         `);
 
@@ -708,7 +708,7 @@
             const item = mobileCatalog.find(b => b.id === id);
             if (!item) return;
 
-            const textToCopy = `[APEX SENSI - ${item.name}]\nGeneral: ${item.stats.general}\nRed Dot: ${item.stats.redDot}\n2x Scope: ${item.stats.scope2x}\n4x Scope: ${item.stats.scope4x}\nSniper Scope: ${item.stats.sniper}\nFree Look: ${item.stats.freeLook}\nDPI: ${item.stats.dpi} | Fire Button: ${item.stats.fireBtn}`;
+            const textToCopy = `[KAVI OP SENSI - ${item.name}]\nGeneral: ${item.stats.general}\nRed Dot: ${item.stats.redDot}\n2x Scope: ${item.stats.scope2x}\n4x Scope: ${item.stats.scope4x}\nSniper Scope: ${item.stats.sniper}\nFree Look: ${item.stats.freeLook}\nDPI: ${item.stats.dpi} | Fire Button: ${item.stats.fireBtn}`;
 
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(textToCopy).catch(() => {});
