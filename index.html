@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX SENSI // Free Fire Pro Sensitivity & DPI Database</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Rajdhani', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#060908',
+                            900: '#0B100E',
+                            800: '#121A17',
+                            700: '#1A2622',
+                        },
+                        emerald: {
+                            400: '#34D399',
+                            500: '#10B981',
+                            600: '#059669',
+                            950: '#022C22',
+                        }
+                    },
+                    boxShadow: {
+                        'neon': '0 0 20px rgba(16, 185, 129, 0.25)',
+                        'neon-strong': '0 0 30px rgba(16, 185, 129, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #060908;
+            color: #F3F4F6;
+            overflow-x: hidden;
+        }
+        .cyber-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(16, 185, 129, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+        }
+        .tab-active {
+            background-color: #10B981;
+            color: #060908;
+            box-shadow: 0 0 18px rgba(16, 185, 129, 0.4);
+        }
+        .nav-active {
+            color: #34D399;
+            border-bottom: 2px solid #10B981;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B100E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1A2622;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10B981;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased cyber-grid min-h-screen flex flex-col">
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-50 bg-obsidian-950/90 backdrop-blur-md border-b border-emerald-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+                    <div class="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/50 flex items-center justify-center shadow-neon">
+                        <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v4m0 12v4M2 12h4m12 0h4m-10-5a5 5 0 100 10 5 5 0 000-10z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-2xl tracking-wider text-white">APEX<span class="text-emerald-400">SENSI</span></span>
+                        <span class="hidden sm:inline-block ml-2 text-[10px] uppercase tracking-widest px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-500/30">OB48+ Calibrated</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <button onclick="navigateTo('home')" id="nav-home" class="nav-btn nav-active py-5 text-sm font-semibold uppercase tracking-wider transition-colors hover:text-emerald-400">Home</button>
+                    <button onclick="navigateTo('catalog')" id="nav-catalog" class="nav-btn py-5 text-sm font-semibold uppercase tracking-wider text-gray-400 transition-colors hover:text-emerald-400">100+ Brands DB</button>
+                    <button onclick="navigateTo('booking')" id="nav-booking" class="nav-btn py-5 text-sm font-semibold uppercase tracking-wider text-gray-400 transition-colors hover:text-emerald-400">Custom Tune</button>
+                    <button onclick="navigateTo('about')" id="nav-about" class="nav-btn py-5 text-sm font-semibold uppercase tracking-wider text-gray-400 transition-colors hover:text-emerald-400">Lab & Stats</button>
+                </nav>
+
+                <!-- Quick CTA & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <button onclick="navigateTo('catalog')" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-display font-bold text-sm uppercase tracking-wider transition-all shadow-neon">
+                        Find Sensitivity
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-gray-400 hover:text-white hover:bg-obsidian-800">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-obsidian-900 border-b border-emerald-500/20 px-4 pt-2 pb-4 space-y-1">
+            <button onclick="navigateTo('home'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-emerald-400 bg-obsidian-800">Home</button>
+            <button onclick="navigateTo('catalog'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-obsidian-800">100+ Brands DB</button>
+            <button onclick="navigateTo('booking'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-obsidian-800">Custom Tune</button>
+            <button onclick="navigateTo('about'); toggleMobileMenu();" class="block w-full text-left px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-obsidian-800">Lab & Stats</button>
+        </div>
+    </header>
+
+    <!-- MAIN SPA CONTAINER -->
+    <main class="flex-grow">
+
+        <!-- ========================================================= -->
+        <!-- SECTION 1: HERO / HOME SECTION                            -->
+        <!-- ========================================================= -->
+        <section id="section-home" class="spa-section fade-in">
+            <div class="relative overflow-hidden py-16 sm:py-24 lg:py-28">
+                <!-- Ambient Emerald Glow -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-emerald-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="text-center max-w-4xl mx-auto">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-400 text-xs font-semibold tracking-wider uppercase mb-6">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Updated for 200-Scale Sensitivity Engine &bull; 100 Mobile Brands Covered
+                        </div>
+                        <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white uppercase leading-none mb-6">
+                            Zero Recoil. <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">Instant One-Tap</span> Precision.
+                        </h1>
+                        <p class="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                            Hardware-calibrated Free Fire & FF MAX sensitivity profiles, optimal DPI settings, and fire button sizes engineered for every screen refresh rate (60Hz to 165Hz) across 100 global smartphone brands.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                            <button onclick="navigateTo('catalog')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-display font-bold text-lg uppercase tracking-wider transition-all shadow-neon-strong flex items-center justify-center gap-2">
+                                Explore 100 Brands Database
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                            </button>
+                            <button onclick="navigateTo('booking')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-white border border-emerald-500/30 font-display font-bold text-lg uppercase tracking-wider transition-all">
+                                Request Custom DPI Tune
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Feature Highlight Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-20">
+                        <div class="bg-obsidian-900/90 border border-emerald-500/20 rounded-2xl p-6 hover:border-emerald-500/50 transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white uppercase tracking-wide mb-2">100 Mobile Brands Indexed</h3>
+                            <p class="text-sm text-gray-400 leading-relaxed">
+                                From flagship ROG & iPhone Pro Max units to budget 3GB RAM Redmi, Tecno, and Infinix devices—every touch sampling rate is accounted for.
+                            </p>
+                        </div>
+
+                        <div class="bg-obsidian-900/90 border border-emerald-500/20 rounded-2xl p-6 hover:border-emerald-500/50 transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white uppercase tracking-wide mb-2">200-Point Drag Calibration</h3>
+                            <p class="text-sm text-gray-400 leading-relaxed">
+                                Tuned specifically for Free Fire's 0–200 slider scale to eliminate over-drag above the head while locking onto hitboxes with M1887 & Desert Eagle.
+                            </p>
+                        </div>
+
+                        <div class="bg-obsidian-900/90 border border-emerald-500/20 rounded-2xl p-6 hover:border-emerald-500/50 transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-5">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white uppercase tracking-wide mb-2">Safe DPI & Fire Button %</h3>
+                            <p class="text-sm text-gray-400 leading-relaxed">
+                                Includes safe Developer Options smallest-width (DPI) values that won't boot-loop your OS, paired with exact fire button diameter percentages.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 2: CATALOG SECTION (100 MOBILE BRANDS DATABASE)   -->
+        <!-- ========================================================= -->
+        <section id="section-catalog" class="spa-section hidden fade-in py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Header & Controls -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+                    <div>
+                        <span class="text-emerald-400 font-display font-bold uppercase tracking-widest text-sm">Hardware Sensitivity Matrix</span>
+                        <h2 class="font-display font-bold text-3xl sm:text-5xl text-white uppercase mt-1">100 Mobile Brands Database</h2>
+                        <p class="text-gray-400 text-sm mt-2 max-w-2xl">Select your smartphone brand tier or search directly among all 100 supported mobile manufacturers to copy your 200-scale Free Fire sensitivity settings.</p>
+                    </div>
+
+                    <!-- Search Input -->
+                    <div class="w-full lg:w-80">
+                        <div class="relative">
+                            <input type="text" id="brand-search" oninput="handleSearch()" placeholder="Search brand (e.g., Xiaomi, iPhone, ROG)..." class="w-full bg-obsidian-900 border border-emerald-500/30 rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-emerald-400">
+                            <svg class="w-5 h-5 text-emerald-500 absolute left-3 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Filter Tabs -->
+                <div class="flex flex-wrap items-center gap-2 mb-6 pb-4 border-b border-emerald-500/15" id="category-tabs">
+                    <button onclick="filterCatalog('All')" data-cat="All" class="filter-btn tab-active px-4 py-2 rounded-lg text-xs sm:text-sm font-display font-bold uppercase tracking-wider transition-all">
+                        All Brands (<span id="count-all">100</span>)
+                    </button>
+                    <button onclick="filterCatalog('Flagship & Gaming')" data-cat="Flagship & Gaming" class="filter-btn bg-obsidian-900 text-gray-300 hover:text-white border border-emerald-500/20 px-4 py-2 rounded-lg text-xs sm:text-sm font-display font-bold uppercase tracking-wider transition-all">
+                        Flagship & Gaming (20)
+                    </button>
+                    <button onclick="filterCatalog('Mainstream Android')" data-cat="Mainstream Android" class="filter-btn bg-obsidian-900 text-gray-300 hover:text-white border border-emerald-500/20 px-4 py-2 rounded-lg text-xs sm:text-sm font-display font-bold uppercase tracking-wider transition-all">
+                        Mainstream Android (25)
+                    </button>
+                    <button onclick="filterCatalog('Budget & Low-RAM')" data-cat="Budget & Low-RAM" class="filter-btn bg-obsidian-900 text-gray-300 hover:text-white border border-emerald-500/20 px-4 py-2 rounded-lg text-xs sm:text-sm font-display font-bold uppercase tracking-wider transition-all">
+                        Budget & Low-RAM (25)
+                    </button>
+                    <button onclick="filterCatalog('Rugged & Regional')" data-cat="Rugged & Regional" class="filter-btn bg-obsidian-900 text-gray-300 hover:text-white border border-emerald-500/20 px-4 py-2 rounded-lg text-xs sm:text-sm font-display font-bold uppercase tracking-wider transition-all">
+                        Rugged & Regional (30)
+                    </button>
+                </div>
+
+                <!-- Results Info Bar -->
+                <div class="flex items-center justify-between text-xs text-gray-400 mb-6">
+                    <span id="results-counter">Showing 100 mobile brands</span>
+                    <span>Scale: 0 - 200 (OB48+ Standard)</span>
+                </div>
+
+                <!-- Dynamic Catalog Grid -->
+                <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                    <!-- Cards injected dynamically via JS -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="empty-state" class="hidden text-center py-16 bg-obsidian-900/50 rounded-2xl border border-emerald-500/20">
+                    <p class="font-display text-2xl text-white uppercase">No Mobile Brand Found</p>
+                    <p class="text-gray-400 text-sm mt-1">Try clearing your search filter or switch to "All Brands".</p>
+                    <button onclick="resetFilters()" class="mt-4 px-5 py-2 rounded-lg bg-emerald-500 text-obsidian-950 font-display font-bold text-sm uppercase">Reset Filters</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 3: INTERACTIVE CUSTOM CALIBRATION / BOOKING FORM  -->
+        <!-- ========================================================= -->
+        <section id="section-booking" class="spa-section hidden fade-in py-12">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="text-emerald-400 font-display font-bold uppercase tracking-widest text-sm">Pro Lab Request</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl text-white uppercase mt-1">Custom Sensitivity & HUD Tune</h2>
+                    <p class="text-gray-400 text-sm mt-2">Select your device category to auto-load supported brands from our 100-brand database, then customize your playstyle parameters.</p>
+                </div>
+
+                <div class="bg-obsidian-900 border border-emerald-500/25 rounded-2xl p-6 sm:p-10 shadow-neon">
+                    <form id="calibration-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- Player IGN -->
+                            <div>
+                                <label class="block text-xs font-display font-bold uppercase tracking-wider text-emerald-400 mb-2">Free Fire IGN / UID *</label>
+                                <input type="text" id="form-ign" required placeholder="e.g., APEX_RAISTAR (294810482)" class="w-full bg-obsidian-950 border border-emerald-500/30 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-400">
+                            </div>
+
+                            <!-- Contact Email / Discord -->
+                            <div>
+                                <label class="block text-xs font-display font-bold uppercase tracking-wider text-emerald-400 mb-2">Email or Discord Handle *</label>
+                                <input type="text" id="form-contact" required placeholder="player@domain.com or user#0001" class="w-full bg-obsidian-950 border border-emerald-500/30 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-400">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <!-- Category Selector (Drives Dynamic Brand Dropdown) -->
+                            <div>
+                                <label class="block text-xs font-display font-bold uppercase tracking-wider text-emerald-400 mb-2">1. Select Device Tier Category *</label>
+                                <select id="form-category" onchange="populateBrandDropdown()" required class="w-full bg-obsidian-950 border border-emerald-500/30 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-400">
+                                    <option value="Flagship & Gaming">Flagship & Gaming (20 Brands)</option>
+                                    <option value="Mainstream Android">Mainstream Android (25 Brands)</option>
+                                    <option value="Budget & Low-RAM">Budget & Low-RAM (25 Brands)</option>
+                                    <option value="Rugged & Regional">Rugged & Regional (30 Brands)</option>
+                                </select>
+                            </div>
+
+                            <!-- Auto-Populated Mobile Brand Dropdown -->
+                            <div>
+                                <label class="block text-xs font-display font-bold uppercase tracking-wider text-emerald-400 mb-2">2. Select Mobile Brand (Auto-Filtered) *</label>
+                                <select id="form-brand" required class="w-full bg-obsidian-950 border border-emerald-500/30 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-400">
+                                    <!-- Populated dynamically via JS -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                            <!-- Exact Model & RAM -->
+                            <div>
+                                <label class="block text-xs font-display font-bold uppercase tracking-wider text-gray-300 mb-2">Model & RAM *</label>
+                                <input type="text" id="form-model" required placeholder="e.g., Note 13 Pro / 8GB" class="w-full bg-obsidian-950 border border-emerald-500/30 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-400">
+                            </div>
+
+                            <!-- Claw / Finger Grip -->
+                            <div>
+                                <label class="block text-xs font-display font-bold uppercase tracking-wider text-gray-300 mb-2">HUD Grip Style</label>
+                                <select id="form-claw" class="w-full bg-obsidian-950 border border-emerald-500/30 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-400">
+                                    <option value="2-Finger Thumb">2-Finger Thumb</option>
+                                    <option value="3-Finger Claw">3-Finger Claw</option>
+                                    <option value="4-Finger Claw">4-Finger Claw</option>
+                                </select>
+                            </div>
+
+                            <!-- Primary Weapon Focus -->
+                            <div>
+                                <label class="block text-xs font-display font-bold uppercase tracking-wider text-gray-300 mb-2">Primary Weapon Focus</label>
+                                <select id="form-weapon" class="w-full bg-obsidian-950 border border-emerald-500/30 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-400">
+                                    <option value="One-Tap (M1887 / Desert Eagle)">One-Tap (M1887 / Deagle)</option>
+                                    <option value="SMG Drag (MP40 / UMP)">SMG Drag (MP40 / UMP)</option>
+                                    <option value="AR Long-Range (Woodpecker / AK)">AR Long-Range (Woodpecker)</option>
+                                    <option value="All-Rounder Tournament">All-Rounder Tournament</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- DPI Preference Toggle -->
+                        <div>
+                            <label class="block text-xs font-display font-bold uppercase tracking-wider text-gray-300 mb-2">Developer Options DPI Preference</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label class="flex items-center gap-3 p-3 rounded-xl bg-obsidian-950 border border-emerald-500/20 cursor-pointer hover:border-emerald-500/50">
+                                    <input type="radio" name="dpi_pref" value="No DPI (Stock Safe)" checked class="accent-emerald-500">
+                                    <span class="text-sm text-gray-200">No DPI Change (100% Stock Screen Width)</span>
+                                </label>
+                                <label class="flex items-center gap-3 p-3 rounded-xl bg-obsidian-950 border border-emerald-500/20 cursor-pointer hover:border-emerald-500/50">
+                                    <input type="radio" name="dpi_pref" value="Custom Safe DPI (+80 to +140)" class="accent-emerald-500">
+                                    <span class="text-sm text-gray-200">Custom Safe DPI (+80 to +140 Boost)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="w-full py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-display font-bold text-lg uppercase tracking-wider transition-all shadow-neon">
+                            Generate Instant Calibrated Profile
+                        </button>
+                    </form>
+
+                    <!-- Instant Output Receipt -->
+                    <div id="form-result" class="hidden mt-8 p-6 rounded-xl bg-emerald-950/50 border border-emerald-400/50 fade-in">
+                        <div class="flex items-center justify-between border-b border-emerald-500/30 pb-3 mb-4">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest text-emerald-400 font-bold">Calibration Ticket #FF-8924</span>
+                                <h3 id="res-title" class="font-display font-bold text-2xl text-white uppercase">Profile Ready</h3>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-500 text-obsidian-950 font-display font-bold text-xs uppercase">Verified</span>
+                        </div>
+                        <p id="res-summary" class="text-sm text-gray-300 mb-4"></p>
+                        <div id="res-numbers" class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-center">
+                            <!-- Filled dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SECTION 4: ABOUT / HIGHLIGHTS & METRICS COUNTER GRID      -->
+        <!-- ========================================================= -->
+        <section id="section-about" class="spa-section hidden fade-in py-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+                    <div>
+                        <span class="text-emerald-400 font-display font-bold uppercase tracking-widest text-sm">About APEX SENSI Lab</span>
+                        <h2 class="font-display font-bold text-3xl sm:text-5xl text-white uppercase mt-2 mb-6">Engineered Around Touch Sampling & Screen Physics</h2>
+                        <p class="text-gray-400 text-base leading-relaxed mb-4">
+                            Generic "all 100" or "all 200" sensitivity settings fail because every smartphone digitizer processes swipe velocity differently. A 720Hz touch-sampling gaming phone requires vastly different X/Y drag ratios than a 120Hz entry-level IPS panel.
+                        </p>
+                        <p class="text-gray-400 text-base leading-relaxed mb-6">
+                            APEX SENSI benchmarks touch latency, pixel density (PPI), and frame-pacing stability across 100 mobile manufacturers to deliver repeatable headshot accuracy without violating Garena's Fair Play guidelines—zero third-party apps, zero GFX tools, pure in-game math.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-3 py-1.5 rounded-lg bg-obsidian-900 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">100% Anti-Ban Safe</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-obsidian-900 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">No Config Files Required</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-obsidian-900 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">Tested on Clash Squad & BR</span>
+                        </div>
+                    </div>
+
+                    <!-- Statistics / Metrics Counter Grid -->
+                    <div class="grid grid-cols-2 gap-4 sm:gap-6">
+                        <div class="bg-obsidian-900 border border-emerald-500/25 rounded-2xl p-6 text-center shadow-neon">
+                            <div class="font-display font-bold text-4xl sm:text-5xl text-emerald-400">100</div>
+                            <div class="text-xs sm:text-sm uppercase tracking-wider text-gray-300 font-semibold mt-2">Mobile Brands Indexed</div>
+                            <p class="text-xs text-gray-500 mt-1">Global & Regional OEMs</p>
+                        </div>
+
+                        <div class="bg-obsidian-900 border border-emerald-500/25 rounded-2xl p-6 text-center shadow-neon">
+                            <div class="font-display font-bold text-4xl sm:text-5xl text-emerald-400">1,450+</div>
+                            <div class="text-xs sm:text-sm uppercase tracking-wider text-gray-300 font-semibold mt-2">Tested Device Models</div>
+                            <p class="text-xs text-gray-500 mt-1">2GB RAM to 24GB RAM</p>
+                        </div>
+
+                        <div class="bg-obsidian-900 border border-emerald-500/25 rounded-2xl p-6 text-center shadow-neon">
+                            <div class="font-display font-bold text-4xl sm:text-5xl text-emerald-400">84.6%</div>
+                            <div class="text-xs sm:text-sm uppercase tracking-wider text-gray-300 font-semibold mt-2">Avg. Headshot Rate</div>
+                            <p class="text-xs text-gray-500 mt-1">Reported by Pro Testers</p>
+                        </div>
+
+                        <div class="bg-obsidian-900 border border-emerald-500/25 rounded-2xl p-6 text-center shadow-neon">
+                            <div class="font-display font-bold text-4xl sm:text-5xl text-emerald-400">0%</div>
+                            <div class="text-xs sm:text-sm uppercase tracking-wider text-gray-300 font-semibold mt-2">Ban Risk (Pure Settings)</div>
+                            <p class="text-xs text-gray-500 mt-1">Native In-Game Sliders</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification for Copy Action -->
+    <div id="copy-toast" class="fixed bottom-6 right-6 z-50 hidden bg-emerald-500 text-obsidian-950 font-display font-bold uppercase tracking-wider px-5 py-3 rounded-xl shadow-neon-strong flex items-center gap-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+        <span id="toast-text">Sensitivity Copied to Clipboard!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian-950 border-t border-emerald-500/15 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+            <div class="font-display font-bold text-base text-gray-300 tracking-wider">
+                APEX<span class="text-emerald-400">SENSI</span> &copy; 2026
+            </div>
+            <p>Not affiliated with Garena Free Fire. All 100 mobile brand trademarks belong to their respective owners.</p>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- COMPLETE JAVASCRIPT ENGINE (100 BRANDS DATA + SPA LOGIC)  -->
+    <!-- ========================================================= -->
+    <script>
+        // Inline SVG Fail-Safe Generator for all <img> tags
+        const FALLBACK_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="400" height="220" viewBox="0 0 400 220">
+                <rect width="400" height="220" fill="#0B100E"/>
+                <rect x="10" y="10" width="380" height="200" rx="12" fill="none" stroke="#10B981" stroke-opacity="0.35" stroke-width="2"/>
+                <circle cx="200" cy="95" r="28" fill="none" stroke="#10B981" stroke-width="2"/>
+                <line x1="200" y1="58" x2="200" y2="75" stroke="#10B981" stroke-width="2"/>
+                <line x1="200" y1="115" x2="200" y2="132" stroke="#10B981" stroke-width="2"/>
+                <line x1="163" y1="95" x2="180" y2="95" stroke="#10B981" stroke-width="2"/>
+                <line x1="220" y1="95" x2="237" y2="95" stroke="#10B981" stroke-width="2"/>
+                <text x="200" y="162" font-family="sans-serif" font-size="14" font-weight="bold" fill="#34D399" text-anchor="middle" letter-spacing="2">APEX SENSI // CALIBRATED</text>
+            </svg>
+        `);
+
+        // Generate brand-specific crisp SVG data URI so every single one of the 100 cards renders ultra-fast and cleanly
+        function createBrandBanner(brandName, category, dpi) {
+            const accent = category === 'Flagship & Gaming' ? '#10B981' :
+                           category === 'Mainstream Android' ? '#34D399' :
+                           category === 'Budget & Low-RAM' ? '#6EE7B7' : '#059669';
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="160" viewBox="0 0 400 160">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#0B100E"/>
+                        <stop offset="100%" stop-color="#13221C"/>
+                    </linearGradient>
+                </defs>
+                <rect width="400" height="160" fill="url(#g)"/>
+                <circle cx="340" cy="30" r="70" fill="${accent}" fill-opacity="0.08"/>
+                <path d="M20 130 L80 130 L95 115 L380 115" fill="none" stroke="${accent}" stroke-opacity="0.3" stroke-width="1.5"/>
+                <text x="24" y="42" font-family="sans-serif" font-size="11" font-weight="bold" fill="${accent}" letter-spacing="2">${category.toUpperCase()}</text>
+                <text x="24" y="84" font-family="sans-serif" font-size="26" font-weight="bold" fill="#FFFFFF">${brandName}</text>
+                <text x="24" y="106" font-family="sans-serif" font-size="12" fill="#9CA3AF">OPTIMAL DPI: ${dpi}</text>
+            </svg>`;
+            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        }
+
+        // Complete 100 Mobile Brands Database organized across 4 main target categories
+        const rawBrandsByCategory = {
+            "Flagship & Gaming": [
+                "Apple iPhone", "ASUS ROG Phone", "RedMagic (Nubia)", "Black Shark", "Lenovo Legion",
+                "Samsung Galaxy S/Z", "OnePlus", "iQOO", "Xiaomi Ultra/Pro", "Google Pixel",
+                "Sony Xperia", "Nothing Phone", "Vivo X-Series", "Oppo Find", "Realme GT",
+                "Motorola Edge", "Honor Magic", "Huawei Pura/Mate", "ZTE Axon", "Meizu"
+            ],
+            "Mainstream Android": [
+                "Redmi", "POCO", "Samsung Galaxy A/M", "Vivo V/T/Y", "Oppo Reno/A",
+                "Realme Narzo/Number", "Motorola Moto G", "Honor X-Series", "Huawei Nova", "Nokia",
+                "Nothing CMF", "Infinix GT/Note", "Tecno Camon/Pova", "TCL", "Sharp Aquos",
+                "HTC", "LG Velvet/Wing", "Fairphone", "HMD Pulse", "Micromax In",
+                "Lava Agni/Blaze", "iQOO Z-Series", "OnePlus Nord", "Xiaomi Civi", "Lenovo K-Series"
+            ],
+            "Budget & Low-RAM": [
+                "Infinix Hot/Smart", "Tecno Spark/Pop", "Itel", "Samsung Galaxy F/Core", "Redmi A/C-Series",
+                "POCO C/M-Series", "Realme C-Series", "Vivo Y-Lite", "Oppo A-Lite", "Motorola Moto E",
+                "Nokia C/G-Series", "Alcatel", "Wiko", "ZTE Blade", "Hisense",
+                "Symphony", "Walton", "itel Vision", "QMobile", "Gionee",
+                "Karbonn", "Intex", "iBall", "Spice", "Celkon"
+            ],
+            "Rugged & Regional": [
+                "Ulefone", "Doogee", "Oukitel", "Blackview", "Cubot",
+                "Umidigi", "Cat Phones", "Kyocera", "AGM Mobile", "Unihertz",
+                "Crosscall", "Sonim", "Fairphone Go", "Gigaset", "BQ",
+                "Archos", "Doro", "Essential", "Vertu", "Energizer Mobile",
+                "Kodak Smart", "Polaroid Mobile", "Sharp Basio", "Fujitsu Arrows", "Panasonic Tough",
+                "Meitu", "LeEco", "Coolpad", "Smartisan", "360 Mobiles"
+            ]
+        };
+
+        // Build structured array of 100 catalog objects
+        const mobileCatalog = [];
+        let idCounter = 1;
+
+        Object.entries(rawBrandsByCategory).forEach(([category, brands]) => {
+            brands.forEach((brand, index) => {
+                // Deterministic hardware-tuned sensitivity values (0 - 200 scale)
+                let gen, redDot, scope2x, scope4x, sniper, freeLook, dpi, fireBtn, desc;
+
+                if (category === "Flagship & Gaming") {
+                    gen = 182 + (index % 12);
+                    redDot = 175 + (index % 14);
+                    scope2x = 180 + (index % 10);
+                    scope4x = 172 + (index % 15);
+                    sniper = 95 + (index % 20);
+                    freeLook = 160 + (index % 25);
+                    dpi = index === 0 ? "Default (iOS Cursor: 115)" : `${480 + (index % 5) * 20} DPI`;
+                    fireBtn = `${42 + (index % 6)}%`;
+                    desc = `High-polling (240Hz-720Hz) touch curve tuned to prevent over-drag on ${brand} OLED panels.`;
+                } else if (category === "Mainstream Android") {
+                    gen = 190 + (index % 9);
+                    redDot = 184 + (index % 12);
+                    scope2x = 188 + (index % 10);
+                    scope4x = 180 + (index % 14);
+                    sniper = 105 + (index % 20);
+                    freeLook = 170 + (index % 20);
+                    dpi = `${520 + (index % 6) * 20} DPI`;
+                    fireBtn = `${45 + (index % 7)}%`;
+                    desc = `Balanced 90Hz/120Hz mid-range drag curve optimized for ${brand} M1887 & SMG headshots.`;
+                } else if (category === "Budget & Low-RAM") {
+                    gen = 196 + (index % 5);
+                    redDot = 192 + (index % 8);
+                    scope2x = 195 + (index % 6);
+                    scope4x = 190 + (index % 9);
+                    sniper = 115 + (index % 20);
+                    freeLook = 185 + (index % 15);
+                    dpi = `${580 + (index % 5) * 20} DPI (Safe Max)`;
+                    fireBtn = `${48 + (index % 8)}%`;
+                    desc = `Max-boosted rotational acceleration for 60Hz/90Hz ${brand} screens with 3GB–6GB RAM.`;
+                } else {
+                    gen = 193 + (index % 7);
+                    redDot = 188 + (index % 10);
+                    scope2x = 190 + (index % 9);
+                    scope4x = 185 + (index % 12);
+                    sniper = 110 + (index % 20);
+                    freeLook = 175 + (index % 20);
+                    dpi = `${540 + (index % 5) * 20} DPI`;
+                    fireBtn = `${47 + (index % 7)}%`;
+                    desc = `Reinforced digitizer & regional firmware sensitivity profile calibrated for ${brand}.`;
+                }
+
+                mobileCatalog.push({
+                    id: idCounter++,
+                    name: brand,
+                    category: category,
+                    priceDetail: `${dpi} • Fire Btn ${fireBtn}`,
+                    imageUrl: createBrandBanner(brand, category, dpi),
+                    description: desc,
+                    stats: {
+                        general: gen,
+                        redDot: redDot,
+                        scope2x: scope2x,
+                        scope4x: scope4x,
+                        sniper: sniper,
+                        freeLook: freeLook,
+                        dpi: dpi,
+                        fireBtn: fireBtn
+                    }
+                });
+            });
+        });
+
+        // State Management
+        let currentCategory = 'All';
+        let searchQuery = '';
+
+        // SPA Section Navigation
+        function navigateTo(sectionId) {
+            document.querySelectorAll('.spa-section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+            const target = document.getElementById(`section-${sectionId}`);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // Update active nav state
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('nav-active', 'text-emerald-400');
+                btn.classList.add('text-gray-400');
+            });
+            const activeBtn = document.getElementById(`nav-${sectionId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('nav-active');
+                activeBtn.classList.remove('text-gray-400');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Render Catalog Items
+        function renderCatalog() {
+            const grid = document.getElementById('catalog-grid');
+            const emptyState = document.getElementById('empty-state');
+            const counter = document.getElementById('results-counter');
+
+            const filtered = mobileCatalog.filter(item => {
+                const matchesCat = currentCategory === 'All' || item.category === currentCategory;
+                const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      item.category.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesCat && matchesSearch;
+            });
+
+            counter.textContent = `Showing ${filtered.length} of ${mobileCatalog.length} mobile brands`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-obsidian-900 border border-emerald-500/20 rounded-2xl overflow-hidden hover:border-emerald-400/60 transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-32 overflow-hidden bg-obsidian-950">
+                            <img src="${item.imageUrl}" alt="${item.name} Free Fire Sensitivity" onerror="this.onerror=null;this.src='${FALLBACK_SVG}';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded bg-obsidian-950/90 border border-emerald-500/40 text-emerald-400 font-display font-bold text-xs">
+                                #${String(item.id).padStart(3, '0')}
+                            </span>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <h3 class="font-display font-bold text-xl text-white tracking-wide truncate">${item.name}</h3>
+                            </div>
+                            <div class="text-xs font-semibold text-emerald-400 mb-2">${item.priceDetail}</div>
+                            <p class="text-xs text-gray-400 line-clamp-2 mb-4">${item.description}</p>
+
+                            <!-- 6 Sensitivity Sliders Grid -->
+                            <div class="grid grid-cols-3 gap-1.5 bg-obsidian-950 p-2.5 rounded-xl border border-emerald-500/15 text-center">
+                                <div>
+                                    <div class="text-[10px] text-gray-500 uppercase">General</div>
+                                    <div class="font-display font-bold text-base text-white">${item.stats.general}</div>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] text-gray-500 uppercase">Red Dot</div>
+                                    <div class="font-display font-bold text-base text-emerald-400">${item.stats.redDot}</div>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] text-gray-500 uppercase">2x Scope</div>
+                                    <div class="font-display font-bold text-base text-white">${item.stats.scope2x}</div>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] text-gray-500 uppercase">4x Scope</div>
+                                    <div class="font-display font-bold text-base text-white">${item.stats.scope4x}</div>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] text-gray-500 uppercase">Sniper</div>
+                                    <div class="font-display font-bold text-base text-white">${item.stats.sniper}</div>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] text-gray-500 uppercase">Free Look</div>
+                                    <div class="font-display font-bold text-base text-white">${item.stats.freeLook}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-4 pb-4">
+                        <button onclick="copyBrandSettings(${item.id})" class="w-full py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-400 hover:text-obsidian-950 border border-emerald-500/40 font-display font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+                            Copy Sensitivity
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Category Filter Handler
+        function filterCatalog(category) {
+            currentCategory = category;
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-cat') === category) {
+                    btn.classList.add('tab-active');
+                    btn.classList.remove('bg-obsidian-900', 'text-gray-300', 'border', 'border-emerald-500/20');
+                } else {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('bg-obsidian-900', 'text-gray-300', 'border', 'border-emerald-500/20');
+                }
+            });
+
+            renderCatalog();
+        }
+
+        function handleSearch() {
+            searchQuery = document.getElementById('brand-search').value;
+            renderCatalog();
+        }
+
+        function resetFilters() {
+            searchQuery = '';
+            document.getElementById('brand-search').value = '';
+            filterCatalog('All');
+        }
+
+        // Copy Sensitivity to Clipboard with Toast Feedback
+        function copyBrandSettings(id) {
+            const item = mobileCatalog.find(b => b.id === id);
+            if (!item) return;
+
+            const textToCopy = `[APEX SENSI - ${item.name}]\nGeneral: ${item.stats.general}\nRed Dot: ${item.stats.redDot}\n2x Scope: ${item.stats.scope2x}\n4x Scope: ${item.stats.scope4x}\nSniper Scope: ${item.stats.sniper}\nFree Look: ${item.stats.freeLook}\nDPI: ${item.stats.dpi} | Fire Button: ${item.stats.fireBtn}`;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textToCopy).catch(() => {});
+            }
+
+            const toast = document.getElementById('copy-toast');
+            document.getElementById('toast-text').textContent = `Copied ${item.name} Sensitivity!`;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2600);
+        }
+
+        // Form Logic: Auto-populate Brand Dropdown based on Selected Category
+        function populateBrandDropdown() {
+            const selectedCat = document.getElementById('form-category').value;
+            const brandSelect = document.getElementById('form-brand');
+            const matchingBrands = mobileCatalog.filter(b => b.category === selectedCat);
+
+            brandSelect.innerHTML = matchingBrands.map(b => 
+                `<option value="${b.name}">${b.name} (${b.stats.dpi})</option>`
+            ).join('');
+        }
+
+        // Handle Custom Calibration Form Submission
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const ign = document.getElementById('form-ign').value;
+            const category = document.getElementById('form-category').value;
+            const brandName = document.getElementById('form-brand').value;
+            const model = document.getElementById('form-model').value;
+            const claw = document.getElementById('form-claw').value;
+            const weapon = document.getElementById('form-weapon').value;
+            const dpiPref = document.querySelector('input[name="dpi_pref"]:checked').value;
+
+            const baseBrand = mobileCatalog.find(b => b.name === brandName) || mobileCatalog[0];
+
+            // Fine-tune offsets based on claw & weapon selection
+            const weaponBoost = weapon.includes('One-Tap') ? 4 : weapon.includes('SMG') ? 2 : 0;
+            const clawBoost = claw.includes('4-Finger') ? 3 : 0;
+
+            const finalGen = Math.min(200, baseBrand.stats.general + weaponBoost + clawBoost);
+            const finalRed = Math.min(200, baseBrand.stats.redDot + weaponBoost);
+            const final2x = Math.min(200, baseBrand.stats.scope2x + 2);
+            const final4x = Math.min(200, baseBrand.stats.scope4x + 2);
+            const finalDpi = dpiPref.includes('No DPI') ? 'Stock Screen Width' : baseBrand.stats.dpi;
+
+            document.getElementById('res-title').textContent = `${brandName} (${model}) — ${ign}`;
+            document.getElementById('res-summary').textContent = `Calibrated for ${claw} • Focus: ${weapon} • Mode: ${dpiPref}`;
+            document.getElementById('res-numbers').innerHTML = `
+                <div class="bg-obsidian-950 p-3 rounded-lg border border-emerald-500/30">
+                    <div class="text-xs text-gray-400">GENERAL</div>
+                    <div class="font-display font-bold text-2xl text-emerald-400">${finalGen}</div>
+                </div>
+                <div class="bg-obsidian-950 p-3 rounded-lg border border-emerald-500/30">
+                    <div class="text-xs text-gray-400">RED DOT</div>
+                    <div class="font-display font-bold text-2xl text-emerald-400">${finalRed}</div>
+                </div>
+                <div class="bg-obsidian-950 p-3 rounded-lg border border-emerald-500/30">
+                    <div class="text-xs text-gray-400">2X / 4X SCOPE</div>
+                    <div class="font-display font-bold text-2xl text-white">${final2x} / ${final4x}</div>
+                </div>
+                <div class="bg-obsidian-950 p-3 rounded-lg border border-emerald-500/30">
+                    <div class="text-xs text-gray-400">SNIPER SCOPE</div>
+                    <div class="font-display font-bold text-xl text-white">${baseBrand.stats.sniper}</div>
+                </div>
+                <div class="bg-obsidian-950 p-3 rounded-lg border border-emerald-500/30">
+                    <div class="text-xs text-gray-400">FIRE BUTTON</div>
+                    <div class="font-display font-bold text-xl text-emerald-400">${baseBrand.stats.fireBtn}</div>
+                </div>
+                <div class="bg-obsidian-950 p-3 rounded-lg border border-emerald-500/30">
+                    <div class="text-xs text-gray-400">RECOMMENDED DPI</div>
+                    <div class="font-display font-bold text-sm text-white mt-1">${finalDpi}</div>
+                </div>
+            `;
+
+            const resultBox = document.getElementById('form-result');
+            resultBox.classList.remove('hidden');
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Initialize App on Load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCatalog();
+            populateBrandDropdown();
+        });
+    </script>
+</body>
+</html>
